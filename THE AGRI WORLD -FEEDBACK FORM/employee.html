@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE AGRI WORLD - Employee Dashboard</title>
+  <link rel="stylesheet" href="employee.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-section">
+      <img src="Untitled design (2).png" alt="The Agri World Logo" class="logo">
+      <div>
+        <h2>THE AGRI WORLD</h2>
+        <span>Employee Dashboard</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="darkModeBtn" class="dark-btn">🌙 Dark Mode</button>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- WELCOME BAR -->
+  <section class="welcome-bar">
+    <div>
+      <h2 id="welcomeText">Welcome, Employee</h2>
+      <p>View Your Assigned Customer Feedbacks</p>
+    </div>
+    <div id="currentDateTime">Loading...</div>
+  </section>
+
+  <!-- DASHBOARD CARDS -->
+  <section class="dashboard">
+    <div class="card total-card">
+      <div class="card-icon">📋</div>
+      <h4>Total Feedbacks</h4>
+      <h2 id="myTotal">0</h2>
+    </div>
+    <div class="card avg-card">
+      <div class="card-icon">⭐</div>
+      <h4>Average Rating</h4>
+      <h2 id="myAvg">0</h2>
+    </div>
+    <div class="card top-card">
+      <div class="card-icon">🏆</div>
+      <h4>Top Rated</h4>
+      <h2 id="myTop">0</h2>
+    </div>
+    <div class="card low-card">
+      <div class="card-icon">🚨</div>
+      <h4>Low Rated</h4>
+      <h2 id="myLow">0</h2>
+    </div>
+  </section>
+
+  <!-- FILTER AREA -->
+  <section class="filter-box">
+    <div class="filter-row">
+      <input type="text" id="searchInput" placeholder="Search by Mobile Number">
+      <button id="searchBtn">🔍 Search</button>
+      <input type="date" id="fromDate">
+      <input type="date" id="toDate">
+      <select id="ratingFilter">
+        <option value="">All Ratings</option>
+        <option value="5">5 Star</option>
+        <option value="4">4 Star & Above</option>
+        <option value="3">3 Star & Above</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button id="filterBtn"> Apply Filter</button>
+      <button id="resetBtn"> Reset</button>
+    </div>
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <section class="controls">
+    <button id="allBtn" class="active-btn">📋 All Feedbacks</button>
+    <button id="topRatedBtn"> Top Rated</button>
+    <button id="lowRatedBtn"> Low Rated</button>
+  </section>
+
+  <!-- FEEDBACK TABLE -->
+  <section class="table-section">
+    <h2>My Assigned Feedback Records</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>City</th>
+            <th>Equipment</th>
+            <th>Service</th>
+            <th>Rating</th>
+            <th>Recommend</th>
+            <th>Comment</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PAGINATION -->
+  <section class="pagination">
+    <button id="prevPage">◀ Previous</button>
+    <span id="pageInfo">Page 1</span>
+    <button id="nextPage">Next ▶</button>
+  </section>
+
+  <!-- FEEDBACK DETAIL MODAL -->
+  <div id="feedbackModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2>Feedback Details</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="employee.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Agri World Feedback Form</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <div class="logo-container">
+            <img src="Untitled design (2).png" alt="The Agri World Logo" class="logo">
+        </div>
+
+        <div class="header">
+            <h1>THE AGRI WORLD</h1>
+            <p>Customer Feedback Form</p>
+        </div>
+
+        <form id="feedbackForm">
+
+            <h2>Customer Details</h2>
+
+            <label>Customer Name</label>
+            <input type="text" id="name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile" required>
+
+
+            <label>City</label>
+            <select id="city">
+                <option>-- Select City --</option>
+                <option>Ariyalur</option>
+                <option>Chengalpattu</option>
+                <option>Coimbatore</option>
+                <option>Chennai</option>
+                <option>Cuddalore</option>
+                <option>Dharmapuri</option>
+                <option>Dindigul</option>
+                <option>Erode</option>
+                <option>Kallakurichi</option>
+                <option>Kanniyakumari</option>
+                <option>Karur</option>
+                <option>Krishnagiri</option>
+                <option>Kanchipuram</option>
+                <option>Mayiladuthurai</option>
+                <option>Madurai</option>
+                <option>Nagapattinam</option>
+                <option>Namakkal</option>
+                <option>Nilgiris</option>
+                <option>Perambalur</option>
+                <option>Pudukkottai</option>
+                <option>Ramanathapuram</option>
+                <option>Ranipet</option>
+                <option>Salem</option>
+                <option>Sivaganga</option>
+                <option>Tenkasi</option>
+                <option>Thanjavur</option>
+                <option>Theni</option>
+                <option>Thoothukudi</option>
+                <option>Tiruchirappalli</option>
+                <option>Tirunelveli</option>
+                <option>Tirupattur</option>
+                <option>Tiruppur</option>
+                <option>Tiruvallur</option>
+                <option>Tiruvannamalai</option>
+                <option>Tiruvarur</option>
+                <option>Vellore</option>
+                <option>Viluppuram</option>
+                <option>Virudhunagar</option>
+                <option>Anthara Prathesh</option>
+                <option>karnataka</option>
+                <option>Kerala</option>
+                <option>Others</option>
+            </select>
+
+
+            <h2>Equipment Details</h2>
+
+            <label>Equipment Type</label>
+            <select id="equipmentType">
+                <option>-- Select Equipment --</option>
+                <option>Brush Cutter</option>
+                <option>Mini Tiller</option>
+                <option>Chain Cultivator</option>
+                <option>Weeder Attachment</option>
+                <option>Power Weeder Petrol</option>
+                <option>Power Weeder Diesel</option>
+                <option>Power Reeper</option>
+                <option>Harvester</option>
+                <option>Chain Saw</option>
+                <option>Earth Auger</option>
+                <option>HTP Sprayer</option>
+                <option>Battery Sprayer</option>
+                <option>Knapsack Sprayer</option>
+                <option>Hose Pipe</option>
+                <option>Pressure Washer</option>
+                <option>Air Compressor</option>
+                <option>Vacuum Cleaner</option>
+                <option>Seeder</option>
+                <option>Water Pump</option>
+                <option>Chaff Cutter</option>
+                <option>Wood Chipper</option>
+                <option>Shredder</option>
+                <option>Thresher</option>
+                <option>Fogging Machine</option>
+                <option>Rice Mill</option>
+                <option>Transplanter</option>
+                <option>Garden Tool</option>
+                <option>Milking Machine</option>
+                <option>Cow Mat</option>
+                <option>Other Accessories</option>
+                <option>Other Machinery</option>
+            </select>
+
+            <label>Service Type</label>
+            <select id="serviceType">
+                <option>-- Select Service --</option>
+                <option>New Purchase</option>
+                <option>Repair Service</option>
+                <option>Maintenance</option>
+                <option>Spare Parts</option>
+                <option> New Product Installation</option>
+            </select>
+
+            <h2>Rate Your Experience</h2>
+
+            <label>Product Quality</label>
+            <select class="rating" id="productRating">
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Very Poor</option>
+            </select>
+
+            <label>Service Quality</label>
+            <select class="rating" id="serviceRating">
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Very Poor</option>
+            </select>
+
+            <label>Technician Support</label>
+            <select class="rating" id="technicianRating">
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Very Poor</option>
+            </select>
+
+            <label>Overall Experience</label>
+            <select class="rating" id="overallRating">
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Very Poor</option>
+            </select>
+
+            <h2>Suggestions</h2>
+
+            <textarea id="comment" placeholder="Share your feedback here"></textarea>
+
+            <h2>Would you recommend us to others?</h2>
+
+            <div class="recommend-box">
+
+                <label>
+                    <input type="radio" name="recommend" value="Yes" required>
+                    Yes
+                </label>
+
+                <label>
+                    <input type="radio" name="recommend" value="No">
+                    No
+                </label>
+
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+    </div>
+
+    <script type="module" src="feedback.js"></script>
+
+</body>
+
+</html>

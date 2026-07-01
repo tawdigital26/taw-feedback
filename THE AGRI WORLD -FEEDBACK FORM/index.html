@@ -1,0 +1,520 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE AGRI WORLD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f7fa;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(10px);
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:28px;
+font-weight:700;
+color:#2e7d32;
+}
+
+.logo img{
+width:55px;
+height:55px;
+object-fit:contain;
+}
+
+.nav-buttons{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.nav-buttons a{
+text-decoration:none;
+padding:12px 20px;
+background:#2e7d32;
+color:white;
+border-radius:10px;
+font-size:14px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-buttons a:hover{
+background:#1b5e20;
+transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+color:white;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+
+
+
+
+
+
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("Office Profile Photo.png");
+filter:blur(10px);
+
+background-size:cover;
+background-position:center;
+
+animation:bgZoom 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom{
+0%{
+transform:scale(1);
+}
+100%{
+transform:scale(1.08);
+}
+}
+
+.hero-content{
+position:relative;
+z-index:10;
+max-width:900px;
+padding:20px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero-content img{
+width:180px;
+margin-bottom:20px;
+filter:drop-shadow(0 5px 20px rgba(0,0,0,.5));
+}
+
+.hero-content h1{
+font-size:65px;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.hero-content p{
+font-size:22px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.hero-btn{
+display:inline-block;
+padding:15px 35px;
+background:#2e7d32;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+transition:.3s;
+}
+
+.hero-btn:hover{
+background:#1b5e20;
+transform:translateY(-3px);
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* SECTIONS */
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+color:#2e7d32;
+margin-bottom:20px;
+}
+
+.section-sub{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:2;
+color:#555;
+margin-bottom:50px;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+height:450px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+transition:.4s;
+}
+
+.about img:hover{
+transform:scale(1.03);
+}
+
+.about-content h2{
+font-size:40px;
+color:#2e7d32;
+margin-bottom:20px;
+}
+
+.about-content p{
+line-height:2;
+color:#555;
+font-size:17px;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.card h3{
+color:#2e7d32;
+margin-bottom:10px;
+}
+
+/* WHY US */
+
+.why{
+background:#2e7d32;
+color:white;
+}
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.why-box{
+background:rgba(255,255,255,.12);
+padding:25px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact-box{
+background:white;
+padding:50px;
+max-width:700px;
+margin:auto;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+line-height:2.2;
+}
+
+.contact-box h3{
+color:#2e7d32;
+font-size:30px;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#1b5e20;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:15px;
+padding:15px;
+}
+
+.logo{
+font-size:20px;
+}
+
+.logo img{
+width:45px;
+height:45px;
+}
+
+.hero-content img{
+width:120px;
+}
+
+.hero-content h1{
+font-size:38px;
+}
+
+.hero-content p{
+font-size:16px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.about img{
+height:300px;
+}
+
+.contact-box{
+padding:25px;
+}
+
+.nav-buttons{
+justify-content:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<img src="Untitled design (2).png">
+THE AGRI WORLD
+</div>
+
+<div class="nav-buttons">
+<a href="admin-login.html">Admin Login</a>
+<a href="employee-login.html">Employee Login</a>
+<a href="feedback.html">Feedback</a>
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<img src="Untitled design (2).png">
+
+<h1>THE AGRI WORLD</h1>
+
+<p>
+Leading the Future of Farming with Innovation,
+Technology and Quality Agricultural Machinery.
+</p>
+
+<a href="#about" class="hero-btn">
+Explore More
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Us</h2>
+
+<p class="section-sub">
+The Agri World is committed to transforming agriculture through modern machinery, innovative solutions and excellent customer support. We empower farmers to increase productivity and reduce labour costs.
+</p>
+
+<div class="about">
+
+<img src="TAW.jpg">
+
+<div class="about-content">
+
+<h2>Empowering Farmers</h2>
+
+<p>
+Our mission is to provide farmers with reliable, high-quality agricultural equipment and advanced technology solutions. We believe sustainable farming begins with the right tools and support.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Our Services</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Power Weeders</h3>
+<p>Advanced machinery for efficient field preparation.</p>
+</div>
+
+<div class="card">
+<h3>Brush Cutters</h3>
+<p>Professional cutting tools for agricultural use.</p>
+</div>
+
+<div class="card">
+<h3>Water Pumps</h3>
+<p>Reliable irrigation solutions for farmers.</p>
+</div>
+
+<div class="card">
+<h3>Agricultural Equipment</h3>
+<p>Complete farming machinery and accessories.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="why">
+
+<h2 class="section-title" style="color:white;">Why Choose Us</h2>
+
+<div class="why-grid">
+
+<div class="why-box">
+<h3>✔ Premium Quality</h3>
+<p>Every product is tested for durability and performance.</p>
+</div>
+
+<div class="why-box">
+<h3>✔ Expert Support</h3>
+<p>Dedicated technical and customer support team.</p>
+</div>
+
+<div class="why-box">
+<h3>✔ Affordable Pricing</h3>
+<p>Best value products for modern agriculture.</p>
+</div>
+
+<div class="why-box">
+<h3>✔ Trusted by Farmers</h3>
+<p>Serving farming communities with commitment.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact-box">
+
+<h3>THE AGRI WORLD</h3>
+
+<p>📍 Erode, Tamil Nadu</p>
+
+<p>📞 +91 80153 07095</p>
+
+<p>📧 theagriworld22@gmail.com</p>
+
+<p>🌐 www.theagriworld.in</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 THE AGRI WORLD | All Rights Reserved
+</footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+THE AGRI WORLD - Admin Dashboard
+</title>
+
+<link
+rel="stylesheet"
+href="admin.css">
+
+</head>
+
+<body>
+
+
+</html>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo-section">
+
+        <img
+        src="Untitled design (2).png"
+        alt="The Agri World Logo"
+        class="logo">
+
+        <div>
+            <h2>THE AGRI WORLD</h2>
+            <span>Feedback Management Dashboard</span>
+        </div>
+
+    </div>
+
+    <div class="header-right">
+         <button id="allBtn" class="nav-btn" >
+            All Feedbacks
+    </button>
+
+       <button
+id="dashboardBtn"
+class="nav-btn">
+
+Dashboard
+
+</button>
+
+<button
+id="employeeBtn"
+class="nav-btn">
+
+Employees
+
+</button>
+
+        <button id="darkModeBtn" class="dark-btn">
+            🌙 Dark Mode
+        </button>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+</div>
+<!-- WELCOME BAR -->
+
+<section class="welcome-bar">
+
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p>
+            Manage Customer Feedbacks,
+            Reviews and Analytics
+        </p>
+    </div>
+
+    <div id="currentDateTime">
+        Loading...
+    </div>
+
+</section>
+
+<!-- DASHBOARD CARDS -->
+
+<section id="dashboardCards" class="dashboard">
+
+    <div class="card total-card">
+
+        <div class="card-icon">
+            📋
+        </div>
+
+        <h4>Total Feedbacks</h4>
+
+        <h2 id="totalFeedbacks">
+            0
+        </h2>
+
+    </div>
+
+    <div class="card avg-card">
+
+        <div class="card-icon">
+            ⭐
+        </div>
+
+        <h4>Average Rating</h4>
+
+        <h2 id="avgRating">
+            0
+        </h2>
+
+    </div>
+
+    <div class="card google-card">
+
+        <div class="card-icon">
+            🌐
+        </div>
+
+        <h4>Google Reviews</h4>
+
+        <h2 id="googleCount">
+            0
+        </h2>
+
+    </div>
+
+    <div class="card whatsapp-card">
+
+        <div class="card-icon">
+            💬
+        </div>
+
+        <h4>WhatsApp Reviews</h4>
+
+        <h2 id="whatsappCount">
+            0
+        </h2>
+
+    </div>
+
+    <div class="card top-card">
+
+        <div class="card-icon">
+            🏆
+        </div>
+
+        <h4>Top Rated</h4>
+
+        <h2 id="topRatedCount">
+            0
+        </h2>
+
+    </div>
+
+    <div class="card low-card">
+
+        <div class="card-icon">
+            🚨
+        </div>
+
+        <h4>Low Rated</h4>
+
+        <h2 id="lowRatedCount">
+            0
+        </h2>
+
+    </div>
+
+</section>
+
+<!-- FILTER AREA -->
+
+<section class="filter-box">
+
+    <div class="filter-row">
+
+      <input
+type="number"
+id="searchInput"
+placeholder="Mobile Number">
+
+<button id="searchBtn">
+    🔍 Search
+</button>
+
+        <input
+        type="date"
+        id="fromDate">
+
+        <input
+        type="date"
+        id="toDate">
+
+        <select id="ratingFilter">
+
+            <option value="">
+                All Ratings
+            </option>
+
+            <option value="5">
+                5 Star
+            </option>
+
+            <option value="4">
+                4 Star & Above
+            </option>
+
+            <option value="3">
+                3 Star & Above
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-actions">
+
+        <button id="filterBtn">
+            🔍 Apply Filter
+        </button>
+
+        <button id="resetBtn">
+            🔄 Reset
+        </button>
+
+    </div>
+
+</section>
+
+<!-- QUICK ACTIONS -->
+
+<section class="controls">
+
+    <button id="topRatedBtn">
+        ⭐ Top Rated
+    </button>
+
+    <button id="lowRatedBtn">
+        🚨 Low Rated
+    </button>
+
+    <button id="exportBtn">
+        📊 Export CSV
+    </button>
+    <button id="createEmployeeBtn">
+    ➕ Create Employee
+</button>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section id="analyticsSection" class="analytics-section">
+
+    <h2>
+        📈 Feedback Analytics
+    </h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+
+            <div class="chart-title">
+                Review Source Analytics
+            </div>
+
+            <canvas id="sourceChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <div class="chart-title">
+                Rating Distribution
+            </div>
+
+            <canvas id="ratingChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TABLE -->
+
+<section id="feedbackSection" class="table-section">
+
+    <h2>
+        Customer Feedback Records
+    </h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Name</th>
+
+                    <th>Mobile</th>
+
+                    <th>City</th>
+
+                    <th>Equipment</th>
+
+                    <th>Service</th>
+
+                    <th>Rating</th>
+
+                    <th>Recommend</th>
+
+                    <th>Comment</th>
+
+                    <th>Source</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="feedbackTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- EMPLOYEE MANAGEMENT -->
+
+<div id="employeeSection" style="display:block;">
+<section class="table-section">
+
+
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+
+<tbody id="employeeTable">
+    
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- PAGINATION -->
+
+<section class="pagination">
+
+    <button id="prevPage">
+        ◀ Previous
+    </button>
+
+    <span id="pageInfo">
+        Page 1
+    </span>
+
+    <button id="nextPage">
+        Next ▶
+    </button>
+
+</section>
+
+<!-- EMPLOYEE MODAL -->
+
+<div
+id="employeeModal"
+class="modal">
+
+    <div class="modal-content">
+
+        <span
+        id="closeEmployeeModal"
+        class="close">
+
+            &times;
+
+        </span>
+
+        <h2>
+            Create Employee Account
+        </h2>
+
+        <br>
+
+        <input
+        type="text"
+        id="employeeName"
+        placeholder="Employee Name">
+
+        <br><br>
+
+        <input
+        type="email"
+        id="employeeEmail"
+        placeholder="Employee Email">
+
+        <br><br>
+
+        <input
+        type="password"
+        id="employeePassword"
+        placeholder="Employee Password">
+
+        <br><br>
+
+        <button id="saveEmployeeBtn">
+
+            Create Employee
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div
+id="feedbackModal"
+class="modal">
+
+    <div class="modal-content">
+
+        <span
+        id="closeModal"
+        class="close">
+
+            &times;
+
+        </span>
+
+        <h2>
+            Feedback Details
+        </h2>
+
+        <div id="modalBody">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script type="module" src="admin.js"></script>
+
+</body>
